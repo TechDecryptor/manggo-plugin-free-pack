@@ -270,7 +270,7 @@ export async function translateVolcengine(text, from, to, options) {
 
 // Updated 2026-11-19 to use Google Translate's web RPC for translation.
 function googleTranslatedText(raw, targetLanguage) {
-  const separator = /^(zh|ja)(-|$)/i.test(targetLanguage) ? "" : " ";
+  const separator = /^(zh|ja|yue)(-|$)/i.test(targetLanguage) ? "" : " ";
   for (const line of raw.split("\n")) {
     // The response has a security prefix and line-delimited JSON batches.
     const batch = line.trim();
@@ -527,31 +527,31 @@ function splitYoudaoTranslations(value) {
 function manggoDictionaryLanguage(language, text) {
   const normalized = normalizedLanguage(language);
   const aliases = {
-    en: "en_US",
-    "en-us": "en_US",
-    zh: "zh_CN",
-    "zh-cn": "zh_CN",
-    "zh-chs": "zh_CN",
-    "zh-hans": "zh_CN",
-    "zh-tw": "zh_TW",
-    "zh-cht": "zh_TW",
-    "zh-hant": "zh_TW",
-    ja: "ja_JP",
-    "ja-jp": "ja_JP",
-    ko: "ko_KR",
-    "ko-kr": "ko_KR",
-    fr: "fr_FR",
-    "fr-fr": "fr_FR",
-    vi: "vi_VN",
-    "vi-vn": "vi_VN",
-    de: "de_DE",
-    "de-de": "de_DE",
-    it: "it_IT",
-    "it-it": "it_IT",
-    ru: "ru_RU",
-    "ru-ru": "ru_RU",
-    uk: "uk_UA",
-    "uk-ua": "uk_UA",
+    en: "en-US",
+    "en-us": "en-US",
+    zh: "zh-Hans",
+    "zh-cn": "zh-Hans",
+    "zh-chs": "zh-Hans",
+    "zh-hans": "zh-Hans",
+    "zh-tw": "zh-Hant",
+    "zh-cht": "zh-Hant",
+    "zh-hant": "zh-Hant",
+    ja: "ja-JP",
+    "ja-jp": "ja-JP",
+    ko: "ko-KR",
+    "ko-kr": "ko-KR",
+    fr: "fr-FR",
+    "fr-fr": "fr-FR",
+    vi: "vi-VN",
+    "vi-vn": "vi-VN",
+    de: "de-DE",
+    "de-de": "de-DE",
+    it: "it-IT",
+    "it-it": "it-IT",
+    ru: "ru-RU",
+    "ru-ru": "ru-RU",
+    uk: "uk-UA",
+    "uk-ua": "uk-UA",
   };
   if (aliases[normalized]) return aliases[normalized];
 
